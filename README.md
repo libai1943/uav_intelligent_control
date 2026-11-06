@@ -1,6 +1,24 @@
 # 低空飞行器智能控制技术：教材配套代码
 
-本仓库提供十一章当前教学实验的Python与MATLAB实现。选择对应章节，按该章说明运行一个入口，即可完成本章计算、绘图与数据导出。
+[下载 ZIP](https://github.com/libai1943/uav_intelligent_control/archive/refs/heads/main.zip) · [从这里开始](#先跑一个能手算的实验) · [阅读指南](#按章节选择实验) · [引用](#引用教材实验)
+
+飞机保持向北 10 m/s 的空速，遇到向东 3 m/s 的侧风，10 秒后会在哪里？第一章让你用几行速度关系预测答案，再用轨迹图和逐时刻 CSV 核对。沿着这条线索，后续各章逐步加入动力学、输入限制、扰动和多机决策。全书十一章均提供 Python 与 MATLAB 实验入口。
+
+## 先跑一个能手算的实验
+
+下载仓库后，从根目录运行下面三行。第一章使用 Python 3.10 或更新版本。
+
+```bash
+cd Chapter1
+python -m pip install -r requirements.txt
+python RunMe.py
+```
+
+打开 `results/wind_3.csv`，按 `time_s`、`east_m`、`north_m` 三列读数。这个工况下，每过一秒，飞机向东移动 3 m、向北移动 10 m，地速约为 10.44 m/s。10 秒后的位置是向东 30 m、向北 100 m。同一次运行还会生成 `wind_0.csv` 和 `wind_5.csv`，对照三组坐标即可看出风速怎样改变航迹偏角。[第一章实验说明](Chapter1/README.md)
+
+使用 MATLAB 的读者可在 `Chapter1` 目录执行 `RunMe`，结果写入 `results_matlab`。两种语言都运行后，在同一目录执行 `python CheckResults.py`，即可逐项比较四份 CSV。
+
+## 按章节选择实验
 
 | 目录 | 内容 | 主要输出 |
 | --- | --- | --- |
@@ -28,4 +46,8 @@ Python通常先安装所在目录的 `requirements.txt`，再运行入口文件�
 
 ## 结果核对
 
-运行后按章节说明查看结果；具有双语言比较入口的章节可执行 `CheckResults.py`。验证范围与结果文件见 [运行验证](VALIDATION.md)。仓库按当前章节内容组织，不要求阅读修订日志。
+运行后按章节说明查看结果；具有双语言比较入口的章节可执行 `CheckResults.py`。验证范围与结果文件见 [运行验证](VALIDATION.md)。第九章的完整训练统计、短训练和固定样本检验在验证表中分别列出，可据此选择课堂演示的计算预算。
+
+## 引用教材实验
+
+在课程报告或复现实验中，请注明《低空飞行器智能控制技术》、所用章节、实现语言和 Git 提交号。例如：**《低空飞行器智能控制技术》，第一章“侧风与参考航迹”，Python 实现，libai1943/uav_intelligent_control，提交号填写本次下载的版本。**
